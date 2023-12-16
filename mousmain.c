@@ -47,7 +47,7 @@ static void detect_wheel(LPTSRDATA data)
 
 static int set_wheel(LPTSRDATA data, bool enable)
 {
-	printf(_(1, 1, "Setting wheel support to %s\n"), enable ? kittengets(1, 2, "enabled") : kittengets(1, 3, "disabled"));
+	printf(_(1, 1, "Setting wheel support to %s\n"), enable ? _(1, 2, "enabled") : _(1, 3, "disabled"));
 	data->usewheel = enable;
 
 	if (data->usewheel) {
@@ -138,7 +138,7 @@ static int set_virtualbox_integration(LPTSRDATA data, bool enable)
 
 static int set_virtualbox_host_cursor(LPTSRDATA data, bool enable)
 {
-	printf(_(1, 10, "Setting host cursor to %s\n"), enable ? kittengets(1, 2, "enabled") : kittengets(1, 3, "disabled"));
+	printf(_(1, 10, "Setting host cursor to %s\n"), enable ? _(1, 2, "enabled") : _(1, 3, "disabled"));
 	data->vbwantcursor = enable;
 
 	return 0;
