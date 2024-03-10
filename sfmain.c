@@ -885,6 +885,8 @@ int main(int argc, const char *argv[])
 		if (!drive) return invalid_arg(argv[argi]);
 
 		set_mountopts_defaults(&opts);
+
+		argi++;
 		err = parse_mountopts(&opts, &argi, argc, argv);
 		if (err) return err;
 
