@@ -666,16 +666,7 @@ static void handle_mouse_event(uint16_t buttons, bool absolute, int x, int y, ch
 
 #if USE_WHEEL
 	if (data.num_wheels && z) {
-		if (data.usewheelapi) {
-			if (wheeln == 1) events |= INT33_EVENT_MASK_HORIZ_WHEEL_MOVEMENT;
-			else             events |= INT33_EVENT_MASK_WHEEL_MOVEMENT;
-			// Higher byte of buttons contains wheel movement
-			buttons |= (z & 0xFF) << 8;
-			// Accumulate delta wheel movement
-			data.wheel[wheeln].delta += z;
-			data.wheel[wheeln].last.x = data.pos.x;
-			data.wheel[wheeln].last.y = data.pos.y;
-		} else if (wheeln == 0 && (data.wheel_up_key || data.wheel_down_key)) {
+		if (wheeln == 0 && !data.usewheelapi && (data.wheel_up_key || data.wheel_down_key)) {
 			// Emulate keystrokes on (vertical) wheel movement
 			if (z < 0 && data.wheel_up_key) {
 				for (; z < 0; z++) {
@@ -686,6 +677,15 @@ static void handle_mouse_event(uint16_t buttons, bool absolute, int x, int y, ch
 					int16_store_keystroke(data.wheel_down_key);
 				}
 			}
+		} else {
+			if (wheeln == 1) events |= INT33_EVENT_MASK_HORIZ_WHEEL_MOVEMENT;
+			else             events |= INT33_EVENT_MASK_WHEEL_MOVEMENT;
+			// Higher byte of buttons contains wheel movement
+			buttons |= (z & 0xFF) << 8;
+			// Accumulate delta wheel movement
+			data.wheel[wheeln].delta += z;
+			data.wheel[wheeln].last.x = data.pos.x;
+			data.wheel[wheeln].last.y = data.pos.y;
 		}
 	}
 #endif
@@ -1220,7 +1220,7 @@ static void int33_handler(union INTPACK r)
 		r.w.dx = snap_to_grid(data.pos.y, data.screen_granularity.y);
 		r.w.bx = data.buttons;
 #if USE_WHEEL
-		if (data.usewheelapi && data.num_wheels > 0) {
+		if (data.num_wheels > 0) {
 			r.h.bh = data.wheel[0].delta;
 			data.wheel[0].delta = 0;
 			r.x.si = data.wheel[1].delta;
@@ -1248,7 +1248,7 @@ static void int33_handler(union INTPACK r)
 #endif
 		r.w.ax = data.buttons;
 #if USE_WHEEL
-		if (data.usewheelapi && data.num_wheels > 0) {
+		if (data.num_wheels > 0) {
 			int n = -(int16_t)(r.w.bx);
 			r.h.ah = data.wheel[0].delta;
 			if (n >= 0 && n < MAX_WHEELS) {
@@ -1268,7 +1268,7 @@ static void int33_handler(union INTPACK r)
 #endif
 		r.w.ax = data.buttons;
 #if USE_WHEEL
-		if (data.usewheelapi && data.num_wheels > 0) {
+		if (data.num_wheels > 0) {
 			int n = -(int16_t)(r.w.bx);
 			r.h.ah = data.wheel[0].delta;
 			if (n >= 0 && n < MAX_WHEELS) {
