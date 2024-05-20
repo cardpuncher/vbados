@@ -180,7 +180,9 @@ typedef struct tsrdata {
 	uint8_t buttons;
 	struct {
 		struct buttoncounter {
+			/** Last position of cursor where this button was pressed. */
 			struct point last;
+			/** Number of button presses since last button report. */
 			uint16_t count;
 		} pressed, released;
     } button[MAX_BUTTONS];

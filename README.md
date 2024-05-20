@@ -603,8 +603,8 @@ this shouldn't be a problem either.
 
 ## Future work
 
-* The VirtualBox BIOS can crash on warm-boot (e.g. Ctrl+Alt+Del) if the mouse
-  was in the middle of sending a packet. A VM reboot fixes it.
+* BIOS can crash on warm-boot (e.g. Ctrl+Alt+Del) if the mouse
+  was in the middle of sending a packet. A hardware reboot fixes it.
   We probably need to hook Ctrl+Alt+Del and turn off the mouse.
 
 * DOS has functions to start (FindFirst) and continue (FindNext) a directory
@@ -626,4 +626,3 @@ this shouldn't be a problem either.
 
 * Would it be possible to use a hardware rendered mouse pointer in Windows 3.x,
   without having to replace the video driver?
-  This would also help other emulators.
