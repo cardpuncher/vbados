@@ -280,6 +280,9 @@ static void dprintf(const char *fmt, ...)
 				                  : va_arg(va, const char *),
 				           precision);
 				break;
+			case 'c':
+				dputc(va_arg(va, char));
+				break;
 			case '%':
 				dputc('%');
 				break;
