@@ -665,11 +665,11 @@ static void handle_mouse_event(uint16_t buttons, bool absolute, int x, int y, ch
 			// Emulate keystrokes on (vertical) wheel movement
 			if (z < 0 && data.wheel_up_key) {
 				for (; z < 0; z++) {
-					int16_store_keystroke(data.wheel_up_key);
+					int16_store_keystroke(data.wheel_up_key, 0);
 				}
 			} else if (z > 0 && data.wheel_down_key) {
 				for (; z > 0; z--) {
-					int16_store_keystroke(data.wheel_down_key);
+					int16_store_keystroke(data.wheel_down_key, 0);
 				}
 			}
 		} else {

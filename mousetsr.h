@@ -102,7 +102,7 @@ typedef struct tsrdata {
 	/** Whether to enable & use wheel mouse. */
 	bool usewheel;
 	/** Key (scancode) to generate on wheel scroll up/down, or 0 for none. */
-	uint16_t wheel_up_key, wheel_down_key;
+	uint8_t wheel_up_key, wheel_down_key;
 #endif
 
 	// Video settings
