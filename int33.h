@@ -265,6 +265,13 @@ static void int33_set_mouse_speed(int16_t x, int16_t y);
 	__parm [cx] [dx] \
 	__modify [ax]
 
+static void int33_set_speed_double_threshold(uint16_t th);
+#pragma aux int33_set_speed_double_threshold = \
+	"mov ax, 0x13" \
+	"int 0x33" \
+	__parm [dx] \
+	__modify [ax]
+
 static uint16_t int33_get_mouse_status_size(void);
 #pragma aux int33_get_mouse_status_size = \
 	"mov bx, 0" \
@@ -292,6 +299,18 @@ static void int33_set_sensitivity(uint16_t sens_x, uint16_t sens_y, uint16_t dou
 	"mov ax, 0x1A" \
 	"int 0x33" \
 	__parm [bx] [cx] [dx] \
+	__modify [ax]
+
+static void int33_get_sensitivity(uint16_t *sens_x, uint16_t *sens_y, uint16_t *double_speed_threshold);
+#pragma aux int33_get_sensitivity = \
+	"push dx" \
+	"mov ax, 0x1B" \
+	"int 0x33" \
+	"mov [si], bx" \
+	"mov [di], cx" \
+	"pop bx" \
+	"mov [bx], dx" \
+	__parm [si] [di] [dx] \
 	__modify [ax]
 
 static uint16_t int33_get_driver_version(void);
